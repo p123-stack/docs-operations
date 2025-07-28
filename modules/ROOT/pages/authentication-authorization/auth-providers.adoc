@@ -67,3 +67,33 @@ For examples of how to use auth providers with different authentication provider
 - xref:authentication-authorization/manage-users.adoc#access-control-create-users[Creating users]
 - xref:authentication-authorization/ldap-integration.adoc#auth-ldap-auth-providers[Configure authentication/authorization at the user level using LDAP as an auth provider]
 
+=== Define Access Policies and Claims in Okta
+
+After creating your OIDC app integration in Okta, complete the following steps to configure access policies and token claims properly:
+
+. Go to **Security → API → Authorization Servers** in the Okta dashboard.
+. Click on the `default` server (or the one you're using).
+. Go to the **Access Policies** tab and click **Add New Access Policy** or modify the existing one.
+. Under the policy, click **Add Rule**:
+.. Name: `Basic Rule Allowance`
+.. Set Scopes: `All`
+.. Set the Rule Status to `Active`
+.. Assign the rule to **All Clients**
+
+. Next, go to the **Claims** tab of the same Authorization Server.
+.. Click **Add Claim**
+.. Name: `groups`
+.. Include in: **Access Token**
+.. Value type: **Groups**
+.. Filter: `Matches regex`
+.. Regex: `.*`
+.. Always include in token: `✓`
+
+. To test your configuration, go to the **Token Preview** tab.
+.. Choose the created OIDC client
+.. Grant type: `authorization_code`
+.. Scope: `openid profile email`
+.. Click **Preview Token** to confirm the `groups` claim is included
+
+
+
